@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface-50 text-ink-900 font-sans antialiased;
+  }
+
+  /* Consistent, visible keyboard focus everywhere — never rely on the
+     browser default, but never remove it either. */
+  :focus-visible {
+    outline: 2px solid theme("colors.teal.500");
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Respect reduced-motion preferences across the app's small set of
+     animations (toasts, focus, the BP status pulse dot). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .field-label {
+    @apply block text-sm font-medium text-ink-700 mb-1.5;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-ink-100 bg-white px-3.5 py-2.5 text-base text-ink-900
+      placeholder:text-ink-300 shadow-sm transition
+      focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10
+      disabled:bg-ink-100/60 disabled:text-ink-300;
+  }
+
+  .field-input-error {
+    @apply border-vital-elevated focus:border-vital-elevated focus:ring-vital-elevated/10;
+  }
+
+  .field-error-text {
+    @apply mt-1.5 text-sm text-vital-elevated flex items-start gap-1.5;
+  }
+
+  .section-card {
+    @apply bg-surface-100 rounded-xl2 shadow-card border border-ink-100/60 p-5 sm:p-6;
+  }
+
+  .section-heading {
+    @apply flex items-center gap-2.5 font-display text-lg font-semibold text-ink-900 mb-5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold
+      transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100
+      focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .btn-primary {
+    @apply btn bg-teal-500 text-white shadow-sm hover:bg-teal-600 focus-visible:outline-teal-600;
+  }
+
+  .btn-secondary {
+    @apply btn bg-clinicalBlue-500 text-white shadow-sm hover:bg-clinicalBlue-600 focus-visible:outline-clinicalBlue-600;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-ink-100 bg-white text-ink-700 hover:border-ink-300 hover:bg-surface-50;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-500 hover:bg-ink-100/60 hover:text-ink-700 px-3 py-2;
+  }
+
+  /* The app's recurring "instrument readout" motif for numeric vitals. */
+  .readout-chip {
+    @apply inline-flex items-baseline gap-1.5 rounded-lg bg-ink-900 px-3.5 py-2 font-mono text-white;
+  }
+}

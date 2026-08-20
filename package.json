@@ -1,0 +1,25 @@
+{
+  "name": "clinic-patient-summary",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Clinic patient intake app: BMI + blood pressure readouts, test results, PDF summary generation, and WhatsApp handoff for clinic staff.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "jspdf": "^2.5.2",
+    "lucide-react": "^0.462.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "vite": "^5.4.11"
+  }
+}
